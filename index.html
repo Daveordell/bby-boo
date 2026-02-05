@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💕</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffb6c1, #ffe6f0);
+    font-family: 'Poppins', 'Comic Sans MS', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 360px;
+    position: relative;
+    animation: pop 0.8s ease;
+  }
+  @keyframes pop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  h1 {
+    color: #ff4d88;
+    min-height: 80px;
+    font-size: 24px;
+  }
+  .bear img {
+    width: 180px;
+    border-radius: 20px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .buttons {
+    margin-top: 20px;
+    height: 90px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 10;
+  }
+  #yesBtn { background: #ff4d88; color: white; }
+  #noBtn { background: #ffd6e5; color: #ff4d88; position: absolute; right: 50px; }
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    animation: rise 5s linear infinite;
+  }
+  @keyframes rise {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1 id="typeText"></h1>
+  <div class="bear">
+    <img id="bearImg" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3YjBqZzR4eXF4eXF4eXF4eXF4eXF4eXF4eXF4eXF4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/G960LTCf8S8idvCdz6/giphy.gif" alt="Cute Bear">
+  </div>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💐</button>
+    <button id="noBtn">NO 😶</button>
+  </div>
+</div>
+
+<audio id="sound" src="https://www.myinstants.com/media/sounds/cute-notification.mp3"></audio>
+
+<script>
+const typeTarget = document.getElementById("typeText");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const sound = document.getElementById("sound");
+
+let step = 1;
+
+// Typewriter Function
+function type(text, callback) {
+  typeTarget.innerHTML = "";
+  let i = 0;
+  const interval = setInterval(() => {
+    typeTarget.innerHTML += text.charAt(i);
+    i++;
+    if (i >= text.length) {
+      clearInterval(interval);
+      if(callback) callback();
+    }
+  }, 70);
+}
+
+// Initial Question
+type("BABY BUG… can I ask you a question? 🥺💘");
+
+yesBtn.addEventListener("click", () => {
+  sound.play();
+  if (step === 1) {
+    // Transition to the big question
+    step = 2;
+    type("Will you be my Valentine? 🌹✨");
+    yesBtn.innerHTML = "YES! ❤️";
+    noBtn.style.display = "block"; // Ensure No button is there to be chased
+  } else {
+    // Final Success State
+    type("Yeeee! 🎉 You made the right choice BABY BUG 🥺❤️");
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    spawnHearts();
+  }
+});
+
+// The "No" button dodge logic
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 100 - 50;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+function spawnHearts() {
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+    document.body.appendChild(heart);
+  }
+}
+</script>
+</body>
+</html>
